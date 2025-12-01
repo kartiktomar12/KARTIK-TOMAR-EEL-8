@@ -1,0 +1,73 @@
+
+#include <stdio.h>
+
+int main() {
+    FILE *fp;
+    char colonyName[50];
+    int population, choice = 0, increment;
+
+    while (choice != 4) {
+        printf("\n--- Colony Population Menu ---\n");
+        printf("1. Store initial population\n");
+        printf("2. Increment population\n");
+        printf("3. Display population\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1: 
+                fp = fopen("colony.txt", "w");
+                if (fp == NULL) {
+                    printf("Error: Could not open file!\n");
+                    break;
+                }
+                printf("Enter colony name: ");
+                scanf("%s", colonyName);
+                printf("Enter initial population: ");
+                scanf("%d", &population);
+                fprintf(fp, "%s %d\n", colonyName, population);
+                fclose(fp);
+                printf("Population stored successfully!\n");
+                break;
+
+            case 2:
+                fp = fopen("colony.txt", "r+");
+                if (fp == NULL) {
+                    printf("Error: File not found!\n");
+                    break;
+                }
+                fscanf(fp, "%s %d", colonyName, &population);
+                printf("Enter increment value: ");
+                scanf("%d", &increment);
+                population += increment;
+                rewind(fp)
+                fprintf(fp, "%s %d\n", colonyName, population);
+                fclose(fp);
+                printf("Population updated successfully!\n");
+                break;
+
+            case 3: 
+                fp = fopen("colony.txt", "r");
+                if (fp == NULL) {
+                    printf("Error: File not found!\n");
+                    break;
+                }
+                fscanf(fp, "%s %d", colonyName, &population);
+                printf("\nColony Name: %s\n", colonyName);
+                printf("Population : %d\n", population);
+                fclose(fp);
+                break;
+
+            case 4:
+                printf("Exiting program...\n");
+                break;
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
+
